@@ -139,6 +139,7 @@ export interface GatewayApiOptions<Context extends GatewayContext> {
     axiosRetryCondition?: AxiosRetryCondition;
     sendStats?: SendStats<Context>;
     grpcOptions?: object;
+    lazyGrpcPackageLoading?: boolean;
     grpcRecreateService?: boolean;
     axiosConfig?: AxiosRequestConfig;
     axiosInterceptors?: AxiosInterceptorsConfig;
@@ -494,6 +495,7 @@ export interface GatewayConfig<
     grpcRetryCondition?: GrpcRetryCondition;
     axiosRetryCondition?: AxiosRetryCondition;
     grpcOptions?: object;
+    lazyGrpcPackageLoading?: boolean;
     grpcRecreateService?: boolean;
     axiosConfig?: AxiosRequestConfig;
     axiosInterceptors?: AxiosInterceptorsConfig;

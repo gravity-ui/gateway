@@ -139,6 +139,7 @@ function createApiAction<
             proxyDebugHeaders: config.proxyDebugHeaders,
             grpcRetryCondition: config.grpcRetryCondition,
             grpcOptions: config.grpcOptions,
+            lazyGrpcPackageLoading: config.lazyGrpcPackageLoading,
             grpcRecreateService,
             getAuthHeaders: config.getAuthHeaders,
         },
