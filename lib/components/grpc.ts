@@ -841,7 +841,15 @@ export default function createGrpcAction<Context extends GatewayContext>(
     };
 
     if (!('reflection' in config)) {
-        loadAndCachePackageObject(root, config.protoPath);
+        if (!options?.lazyGrpcPackageLoading) {
+            loadAndCachePackageObject(root, config.protoPath);
+        } else {
+            // An Any response can reference a type registered by a service that has not been called yet.
+            const resolvedPath = root.resolvePath('', config.protoPath) ?? config.protoPath;
+            if (!root.files.includes(resolvedPath)) {
+                root.loadSync(config.protoPath);
+            }
+        }
     }
 
     if (typeof config.endpoint === 'function') {
