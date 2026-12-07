@@ -179,6 +179,7 @@ const grpcLoaderOptions = {
     ...DEFAULT_PROTO_LOADER_OPTIONS,
     includeDirs: [path.join(__dirname, '../../proto')],
 };
+const protoIncludeDirsByRoot = new WeakMap<protobufjs.Root, string[]>();
 
 export interface GrpcContext {
     root: protobufjs.Root;
@@ -194,8 +195,9 @@ export function createRoot(includeGrpcPaths?: string[]): protobufjs.Root {
     root.loadSync('google/protobuf/struct.proto');
     root.loadSync('google/protobuf/wrappers.proto');
 
-    grpcLoaderOptions.includeDirs = [...grpcLoaderOptions.includeDirs, ...(includeGrpcPaths ?? [])];
-    patchProtoPathResolver(root, grpcLoaderOptions.includeDirs);
+    const includeDirs = [...grpcLoaderOptions.includeDirs, ...(includeGrpcPaths ?? [])];
+    protoIncludeDirsByRoot.set(root, includeDirs);
+    patchProtoPathResolver(root, includeDirs);
 
     return root;
 }
@@ -684,7 +686,10 @@ function loadAndCachePackageObject(root: protobufjs.Root, protoPath: string): gr
     }
 
     root.loadSync(protoPath);
-    const definition = protoLoader.loadSync(protoPath, grpcLoaderOptions);
+    const definition = protoLoader.loadSync(protoPath, {
+        ...grpcLoaderOptions,
+        includeDirs: protoIncludeDirsByRoot.get(root) ?? grpcLoaderOptions.includeDirs,
+    });
     const packageObject = grpc.loadPackageDefinition(definition);
 
     let packageObjectsByRoot = packageObjectsMap.get(root);
