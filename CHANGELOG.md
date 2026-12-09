@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.20.0](https://github.com/gravity-ui/gateway/compare/v4.19.0...v4.20.0) (2026-12-09)
+
+
+### Features
+
+* **grpc:** support lazy package loading ([#224](https://github.com/gravity-ui/gateway/issues/224)) ([ee15d90](https://github.com/gravity-ui/gateway/commit/ee15d9090c6789a7f7e43bc1a011e6e0d23a64b6))
+
 ## [4.19.0](https://github.com/gravity-ui/gateway/compare/v4.18.0...v4.19.0) (2026-11-13)
 
 
