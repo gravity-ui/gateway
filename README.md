@@ -196,6 +196,7 @@ interface GatewayConfig {
   // Configuration of the path to the client private key for mTLS in gRPC.
   clientKeyPath?: string | null;
   // Telemetry sending configuration.
+  requestLogLevel?: 'info' | 'debug';
   sendStats?: SendStats;
 
   // Configuration of headers sent to the API.
@@ -796,6 +797,10 @@ const schema = {
 ```
 
 If the upstream stream fails mid-response, the client connection is closed and the error is logged. When `onRequestSuccess` is set, it receives the stream and is responsible for piping it to `res`.
+
+### Request logging
+
+Set `requestLogLevel: 'debug'` in the gateway configuration to send intermediate REST and gRPC messages (request initiation, REST or unary gRPC request start, and successful response transformation) to the action context's optional `logDebug(message, extra?)` method. The default is `'info'`. Contexts without `logDebug` continue to receive these messages through `log`. Completion and error messages retain their existing levels.
 
 ### gRPC Response Size Calculation
 

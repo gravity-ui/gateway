@@ -36,6 +36,7 @@ import {
     handleError,
     isExtendedActionEndpoint,
     isExtendedRestActionEndpoint,
+    logRequestProgress,
     sanitizeDebugHeaders,
 } from '../utils/common';
 import {parseRestError} from '../utils/parse-error';
@@ -111,7 +112,7 @@ export default function createRestAction<Context extends GatewayContext>(
                 type: 'rest',
             },
         });
-        ctx.log('Initiating request');
+        logRequestProgress(ctx, options.requestLogLevel, 'Initiating request');
 
         const handleInvalidParams = (invalidParams: string, title = 'Invalid params') => {
             ctx.log(title, {invalidParams});
@@ -333,7 +334,9 @@ export default function createRestAction<Context extends GatewayContext>(
 
         headers['x-request-timeout'] = customActionTimeout ?? DEFAULT_TIMEOUT;
 
-        ctx.log('Starting request', {debugHeaders: sanitizeDebugHeaders(debugHeaders)});
+        logRequestProgress(ctx, options.requestLogLevel, 'Starting request', {
+            debugHeaders: sanitizeDebugHeaders(debugHeaders),
+        });
 
         const requestData: Record<string, string | number> = {
             timestamp: startRequestTime,
@@ -421,7 +424,7 @@ export default function createRestAction<Context extends GatewayContext>(
                         headers: response.headers,
                     });
 
-                    ctx.log('Transformed response data');
+                    logRequestProgress(ctx, options.requestLogLevel, 'Transformed response data');
                 } catch (error) {
                     handleError(ErrorConstructor, error, ctx, 'Transform response data failed');
                 }
