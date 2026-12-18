@@ -29,8 +29,12 @@ const mockGrpcRetryCondition = jest.fn((error) => {
 });
 
 function getControllers(
-    actionOptions: {calculateResponseSize?: boolean} = {},
+    actionOptions: {
+        calculateResponseSize?: boolean;
+        transformResponseData?: (data: any) => any;
+    } = {},
     sendStats?: ReturnType<typeof jest.fn>,
+    requestLogLevel?: 'info' | 'debug',
 ) {
     return getGatewayControllers(
         {
@@ -58,6 +62,7 @@ function getControllers(
             getAuthHeaders: () => undefined,
             proxyHeaders: [],
             withDebugHeaders: false,
+            requestLogLevel,
             grpcRetryCondition: mockGrpcRetryCondition,
             sendStats,
         },
@@ -105,6 +110,24 @@ describe('Unary requests tests', () => {
         });
 
         await expectStatsToSendOk();
+    });
+
+    it('logs unary request progress and response transformation at debug level', async () => {
+        const {api} = getControllers({transformResponseData: (data) => data}, undefined, 'debug');
+        const params = getApiActionConfig({query: '123'});
+        const log = jest.fn();
+        const logDebug = jest.fn();
+        const child = Object.assign(params.ctx.create('action'), {log, logDebug});
+        jest.spyOn(params.ctx, 'create').mockReturnValue(child);
+
+        await api.local.meta.getFolderStats(params);
+
+        expect(logDebug.mock.calls.map(([message]) => message)).toEqual([
+            'Initiating request',
+            'Starting unary request',
+            'Transformed response data',
+        ]);
+        expect(log.mock.calls.map(([message]) => message)).toEqual(['Request completed']);
     });
 
     it('should correctly handle retries', async () => {

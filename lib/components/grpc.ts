@@ -46,6 +46,7 @@ import {
     ParamsOutput,
     ProxyHeadersFunction,
     ProxyHeadersFunctionExtra,
+    RequestLogLevel,
 } from '../models/common';
 import {Dict, GatewayContext} from '../models/context';
 import {AppErrorConstructor} from '../models/error';
@@ -55,6 +56,7 @@ import {
     handleError,
     isExtendedActionEndpoint,
     isExtendedGrpcActionEndpoint,
+    logRequestProgress,
     sanitizeDebugHeaders,
 } from '../utils/common';
 import {
@@ -739,6 +741,7 @@ async function getServiceInstance(
 
 async function getResponseData<T, R, Context extends GatewayContext>({
     config,
+    requestLogLevel,
     response,
     ctx,
     packageRoot,
@@ -748,6 +751,7 @@ async function getResponseData<T, R, Context extends GatewayContext>({
 }: {
     config: ApiServiceGrpcActionConfig<Context, any, any>;
     response: T;
+    requestLogLevel?: RequestLogLevel;
     ctx: Context;
     packageRoot: protobufjs.Root;
     args: R;
@@ -788,7 +792,7 @@ async function getResponseData<T, R, Context extends GatewayContext>({
                 ctx,
             });
 
-            ctx.log('Transformed response data');
+            logRequestProgress(ctx, requestLogLevel, 'Transformed response data');
         } catch (error) {
             handleError(ErrorConstructor, error, ctx, 'Transform response data failed');
         }
@@ -962,7 +966,9 @@ export default function createGrpcAction<Context extends GatewayContext>(
             }
         }
 
-        ctx.log('Initiating request', {debugHeaders: sanitizeDebugHeaders(debugHeaders)});
+        logRequestProgress(ctx, options.requestLogLevel, 'Initiating request', {
+            debugHeaders: sanitizeDebugHeaders(debugHeaders),
+        });
 
         const sendStats = (status: number, data: any) => {
             if (options?.sendStats) {
@@ -1278,7 +1284,7 @@ export default function createGrpcAction<Context extends GatewayContext>(
                     return;
                 }
                 default: {
-                    ctx.log('Starting unary request', {
+                    logRequestProgress(ctx, options.requestLogLevel, 'Starting unary request', {
                         debugHeaders: sanitizeDebugHeaders(debugHeaders),
                     });
                     let retries = actionConfig.retries ?? config.retries ?? 0;
@@ -1407,6 +1413,7 @@ export default function createGrpcAction<Context extends GatewayContext>(
                                 }
 
                                 const responseData = await getResponseData({
+                                    requestLogLevel: options.requestLogLevel,
                                     response,
                                     ctx,
                                     config,
