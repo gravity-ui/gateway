@@ -107,6 +107,7 @@ function createApiAction<
             actionName,
             {
                 serviceName,
+                requestLogLevel: config.requestLogLevel,
                 timeout: config.timeout,
                 sendStats: config.sendStats,
                 proxyHeaders: config.proxyHeaders,
@@ -133,6 +134,7 @@ function createApiAction<
         actionName,
         {
             serviceName,
+            requestLogLevel: config.requestLogLevel,
             timeout: config.timeout,
             sendStats: config.sendStats,
             proxyHeaders: config.proxyHeaders,
