@@ -11,13 +11,15 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Aplha release from ${{ github.ref_name }} with ${{ github.event.inputs.manualVersion }} version
-        uses: gravity-ui/release-action@v1
+        uses: gravity-ui/release-action@v2
         with:
           github-token: ${{ secrets.GRAVITY_UI_BOT_GITHUB_TOKEN }}
-          npm-token: ${{ secrets.GRAVITY_UI_BOT_NPM_TOKEN }}
-          node-version: 20
+          node-version: 24
           default-branch: ${{ github.event.inputs.branch }}
           npm-dist-tag: untagged
           npm-preid: alpha
