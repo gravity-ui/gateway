@@ -152,6 +152,11 @@ interface GatewayConfig {
   // Additional gRPC client options.
   grpcOptions?: object;
 
+  // Build each gRPC package object on its first request (default: false).
+  // Proto files still load at startup so Any responses can be decoded.
+  // Useful in development, where the first request can do extra synchronous work.
+  lazyGrpcPackageLoading?: boolean;
+
   // Additional Axios client options.
   axiosConfig?: AxiosRequestConfig;
 
