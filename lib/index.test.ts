@@ -132,6 +132,33 @@ const rootSchema = {
     },
 };
 
+describe('requestLogLevel', () => {
+    it.each([
+        [undefined, true, false],
+        ['info', true, false],
+        ['debug', true, true],
+        ['debug', false, false],
+    ] as const)(
+        'level %s, debug logger %s',
+        async (requestLogLevel, hasDebugLogger, expectDebug) => {
+            const log = jest.fn();
+            const logDebug = jest.fn();
+            const child = Object.assign(new CoreContext(), {log}, hasDebugLogger && {logDebug});
+            const ctx = Object.assign(new CoreContext(), {create: () => child});
+            const {api} = getGatewayControllers({root: rootSchema}, {...config, requestLogLevel});
+
+            await api.root.rootService.getRoot({...params, ctx});
+
+            const messages = (logger: typeof log) => logger.mock.calls.map(([message]) => message);
+            const progress = ['Initiating request', 'Starting request'];
+            expect(messages(logDebug)).toEqual(expectDebug ? progress : []);
+            expect(messages(log)).toEqual(
+                expectDebug ? ['Request completed'] : [...progress, 'Request completed'],
+            );
+        },
+    );
+});
+
 const EXAMPLE_SCHEMA_SERVICE_NAME = 'example';
 const EXAMPLE_SCHEMA_ACTION_NAME = 'getExample';
 

@@ -132,8 +132,11 @@ export type GetAuthHeaders<AuthArgs = Record<string, unknown>> = (
 
 export type ResponseContentType = AxiosResponse['headers']['Content-Type'];
 
+export type RequestLogLevel = 'info' | 'debug';
+
 export interface GatewayApiOptions<Context extends GatewayContext> {
     serviceName: string;
+    requestLogLevel?: RequestLogLevel;
     timeout?: number;
     grpcRetryCondition?: GrpcRetryCondition;
     axiosRetryCondition?: AxiosRetryCondition;
@@ -491,6 +494,7 @@ export interface GatewayConfig<
     installation?: string;
     env?: string;
     actions?: string[];
+    requestLogLevel?: RequestLogLevel;
     timeout?: number;
     grpcRetryCondition?: GrpcRetryCondition;
     axiosRetryCondition?: AxiosRetryCondition;

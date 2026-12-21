@@ -9,9 +9,23 @@ import {
     ExtendedRestActionEndpoint,
     Headers,
     ProxyHeadersFunctionExtra,
+    RequestLogLevel,
 } from '../models/common';
 import {Dict, GatewayContext} from '../models/context';
 import {AppErrorConstructor} from '../models/error';
+
+export function logRequestProgress(
+    ctx: GatewayContext,
+    level: RequestLogLevel | undefined,
+    message: string,
+    extra?: Dict,
+) {
+    if (level === 'debug' && ctx.logDebug) {
+        ctx.logDebug(message, extra);
+    } else {
+        ctx.log(message, extra);
+    }
+}
 
 export function isExtendedActionEndpoint(
     endpoint: ActionEndpoint,
