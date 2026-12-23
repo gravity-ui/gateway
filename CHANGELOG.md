@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.21.0](https://github.com/gravity-ui/gateway/compare/v4.20.0...v4.21.0) (2026-12-21)
+
+
+### Features
+
+* support configurable request progress log level ([#227](https://github.com/gravity-ui/gateway/issues/227)) ([c609bce](https://github.com/gravity-ui/gateway/commit/c609bce8d21f581848d2d8c42bf18fb8def37709))
+
 ## [4.20.0](https://github.com/gravity-ui/gateway/compare/v4.19.0...v4.20.0) (2026-12-09)
 
 
