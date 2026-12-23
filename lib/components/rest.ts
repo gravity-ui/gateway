@@ -319,7 +319,11 @@ export default function createRestAction<Context extends GatewayContext>(
             actionConfig.timeout ?? config.timeout ?? endpointAxiosConfig?.timeout ?? timeout;
         const customActionRetries = actionConfig.retries ?? config.retries;
 
-        if (actionConfig.timeout || actionConfig.retries !== undefined || endpointAxiosConfig) {
+        if (
+            actionConfig.timeout !== undefined ||
+            actionConfig.retries !== undefined ||
+            endpointAxiosConfig
+        ) {
             const customActionAxiosConfig = endpointAxiosConfig
                 ? {...options?.axiosConfig, ...endpointAxiosConfig}
                 : options?.axiosConfig;

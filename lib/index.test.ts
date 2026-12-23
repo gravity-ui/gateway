@@ -198,6 +198,16 @@ const overrideRootServiceSchema = {
 };
 
 describe('getGatewayControllers', () => {
+    test('disables the timeout for one REST call without changing the default', async () => {
+        mock.resetHistory();
+        const {api} = getGatewayControllers({root: rootSchema}, {...config, timeout: 5000});
+
+        await api.rootService.getRoot({...params, timeout: 0});
+        await api.rootService.getRoot(params);
+
+        expect(mock.history.get.map((request) => request.timeout)).toEqual([0, 5000]);
+    });
+
     describe('REST retry overrides', () => {
         const retrySchema = {
             retryService: {
