@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.21.1](https://github.com/gravity-ui/gateway/compare/v4.21.0...v4.21.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* respect zero timeout for individual REST requests ([#230](https://github.com/gravity-ui/gateway/issues/230)) ([2c9f597](https://github.com/gravity-ui/gateway/commit/2c9f59752b9b3e1f96ef9691f4b5ac6fc02b164f))
+
 ## [4.21.0](https://github.com/gravity-ui/gateway/compare/v4.20.0...v4.21.0) (2026-12-21)
 
 
