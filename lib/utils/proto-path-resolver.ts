@@ -15,7 +15,7 @@ export function patchProtoPathResolver(root: protobufjs.Root, includeDirs: strin
             try {
                 fs.accessSync(fullPath, fs.constants.R_OK);
                 return fullPath;
-            } catch (err) {
+            } catch {
                 continue;
             }
         }

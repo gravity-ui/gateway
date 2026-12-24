@@ -43,10 +43,17 @@ export function decodeAnyMessageRecursively(
     }
 
     if (typeof message === 'object' && !isEncodedMessage(message)) {
-        return Object.entries(message as Record<string, unknown>).reduce((res, [key, value]) => {
-            res[key] = decodeAnyMessageRecursively(root, value, decodeAnyMessageProtoLoaderOptions);
-            return res;
-        }, {} as Record<string, unknown>);
+        return Object.entries(message as Record<string, unknown>).reduce(
+            (res, [key, value]) => {
+                res[key] = decodeAnyMessageRecursively(
+                    root,
+                    value,
+                    decodeAnyMessageProtoLoaderOptions,
+                );
+                return res;
+            },
+            {} as Record<string, unknown>,
+        );
     }
 
     const lastSlashIndex = message.type_url.lastIndexOf('/');

@@ -176,26 +176,29 @@ function generateGatewayApi<
         });
     }
 
-    return Object.keys(schema).reduce((api, serviceKey) => {
-        return _.set(
-            api,
-            serviceKey,
-            Object.keys(schema[serviceKey].actions).reduce(
-                (serviceActions, actionName) => ({
-                    ...serviceActions,
-                    [actionName]: createApiAction(
-                        schema,
-                        config,
-                        serviceKey,
-                        actionName,
-                        baseApi,
-                        grpcContext,
-                    ),
-                }),
-                {} as GatewayApi<TSchema, Context, Req, Res>[any],
-            ),
-        );
-    }, {} as GatewayApi<TSchema, Context, Req, Res>);
+    return Object.keys(schema).reduce(
+        (api, serviceKey) => {
+            return _.set(
+                api,
+                serviceKey,
+                Object.keys(schema[serviceKey].actions).reduce(
+                    (serviceActions, actionName) => ({
+                        ...serviceActions,
+                        [actionName]: createApiAction(
+                            schema,
+                            config,
+                            serviceKey,
+                            actionName,
+                            baseApi,
+                            grpcContext,
+                        ),
+                    }),
+                    {} as GatewayApi<TSchema, Context, Req, Res>[any],
+                ),
+            );
+        },
+        {} as GatewayApi<TSchema, Context, Req, Res>,
+    );
 }
 
 function generateGatewayApiController<

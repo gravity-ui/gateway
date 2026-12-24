@@ -64,10 +64,15 @@ export function getHeadersFromMetadata(
     metadata: Record<string, grpc.MetadataValue[]>,
     prefix = '',
 ) {
-    return Object.entries(metadata).reduce((headers, [key, values]) => {
-        headers[`${prefix}${key}`] = values.filter((value) => typeof value === 'string').join(' ');
-        return headers;
-    }, {} as Record<string, string>);
+    return Object.entries(metadata).reduce(
+        (headers, [key, values]) => {
+            headers[`${prefix}${key}`] = values
+                .filter((value) => typeof value === 'string')
+                .join(' ');
+            return headers;
+        },
+        {} as Record<string, string>,
+    );
 }
 
 export function handleError<Context extends GatewayContext>(

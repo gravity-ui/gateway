@@ -98,7 +98,7 @@ function getStatusByGrpcCode(code?: number) {
 export function parseRestError(error: any, lang?: string): GatewayError {
     const prop = _.propertyOf(error);
 
-    let status = 500;
+    let status: number;
     let title;
     let description;
     let details;
@@ -213,7 +213,7 @@ export function parseGrpcError(
                 description = statusMessage.message;
                 details = statusMessage.details;
             }
-        } catch (e) {}
+        } catch {}
     }
 
     // Always redefine description for Timeout exceeded errors
