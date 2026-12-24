@@ -198,6 +198,21 @@ const overrideRootServiceSchema = {
 };
 
 describe('getGatewayControllers', () => {
+    test('reports REST Buffer size in bytes without serializing it', async () => {
+        const data = Buffer.from([0, 255, 128]);
+        const toJSON = jest.spyOn(data, 'toJSON');
+        mock.onGet('https://example.com/buffer').replyOnce(200, data);
+        const sendStats = jest.fn();
+        const getBuffer = {method: 'GET' as const, path: () => '/buffer'};
+        const root = {service: {endpoints, actions: {getBuffer}}};
+        const {api} = getGatewayControllers({root}, {...config, sendStats});
+
+        await api.service.getBuffer(params);
+
+        expect(sendStats.mock.calls[0][0].responseSize).toBe(data.length);
+        expect(toJSON).not.toHaveBeenCalled();
+    });
+
     test('disables the timeout for one REST call without changing the default', async () => {
         mock.resetHistory();
         const {api} = getGatewayControllers({root: rootSchema}, {...config, timeout: 5000});
