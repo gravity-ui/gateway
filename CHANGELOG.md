@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.21.2](https://github.com/gravity-ui/gateway/compare/v4.21.1...v4.21.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* report REST Buffer response sizes in bytes ([#232](https://github.com/gravity-ui/gateway/issues/232)) ([5fa0b8c](https://github.com/gravity-ui/gateway/commit/5fa0b8c4de677b2919901cb4ad27a7e141962778))
+
 ## [4.21.1](https://github.com/gravity-ui/gateway/compare/v4.21.0...v4.21.1) (2026-12-23)
 
 
