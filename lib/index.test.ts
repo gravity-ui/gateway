@@ -198,6 +198,30 @@ const overrideRootServiceSchema = {
 };
 
 describe('getGatewayControllers', () => {
+    test.each([200, 400])('reports Buffer size in bytes for REST status %i', async (status) => {
+        const data = Buffer.from([0, 255, 128]);
+        const toJSON = jest.spyOn(data, 'toJSON');
+        mock.onGet('https://example.com/buffer').replyOnce(status, data);
+        const sendStats = jest.fn();
+        const getBuffer = {
+            method: 'GET' as const,
+            path: () => '/buffer',
+            responseType: 'arraybuffer' as const,
+        };
+        const root = {service: {endpoints, actions: {getBuffer}}};
+        const {api} = getGatewayControllers({root}, {...config, sendStats});
+
+        const response = api.service.getBuffer(params);
+        if (status === 200) {
+            await expect(response).resolves.toMatchObject({responseData: data});
+        } else {
+            await expect(response).rejects.toMatchObject({error: {status}});
+        }
+
+        expect(sendStats.mock.calls[0][0]).toMatchObject({responseSize: data.length});
+        expect(toJSON).not.toHaveBeenCalled();
+    });
+
     test('disables the timeout for one REST call without changing the default', async () => {
         mock.resetHistory();
         const {api} = getGatewayControllers({root: rootSchema}, {...config, timeout: 5000});

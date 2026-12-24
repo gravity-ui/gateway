@@ -49,6 +49,10 @@ function getRestResponseSize<Context extends GatewayContext>(
     ctx: Context,
     ErrorConstructor: AppErrorConstructor,
 ) {
+    if (Buffer.isBuffer(data)) {
+        return data.length;
+    }
+
     let responseSize = 0;
     try {
         responseSize = ECMA_STRING_SIZE * JSON.stringify(data)?.length;
