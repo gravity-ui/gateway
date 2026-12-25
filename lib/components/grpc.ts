@@ -144,17 +144,16 @@ interface ClientStreamAction {
 }
 
 interface BidiStreamAction {
-    <RequestType, ResponseType>(metadata: Metadata, options?: CallOptions): ClientDuplexStream<
-        RequestType,
-        ResponseType
-    >;
+    <RequestType, ResponseType>(
+        metadata: Metadata,
+        options?: CallOptions,
+    ): ClientDuplexStream<RequestType, ResponseType>;
 }
 
 interface BidiStreamAction {
-    <RequestType, ResponseType>(options?: CallOptions): ClientDuplexStream<
-        RequestType,
-        ResponseType
-    >;
+    <RequestType, ResponseType>(
+        options?: CallOptions,
+    ): ClientDuplexStream<RequestType, ResponseType>;
 }
 
 interface BidiStreamAction {
@@ -575,7 +574,7 @@ async function refreshCache(
                 })
                 .catch(() => {});
         }
-    } catch (e) {
+    } catch {
         _.set(reflectionCacheStatusMap, [config.protoKey, actionEndpoint], {
             ...cacheStatus,
             isRefresh: false,

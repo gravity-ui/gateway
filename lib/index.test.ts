@@ -803,7 +803,7 @@ describe('getGatewayControllers', () => {
                     headers: {},
                     ctx: generateContext(),
                     connection: mockConnection(),
-                } as any);
+                }) as any;
 
             test('sends a marked response without calling the action', async () => {
                 const {controller} = getGatewayControllers(
@@ -1648,9 +1648,10 @@ describe('getGatewayControllers', () => {
                 },
             );
 
-            const res = await api[EXAMPLE_SCHEMA_SERVICE_NAME].exampleService[
-                EXAMPLE_SCHEMA_ACTION_NAME
-            ](params);
+            const res =
+                await api[EXAMPLE_SCHEMA_SERVICE_NAME].exampleService[EXAMPLE_SCHEMA_ACTION_NAME](
+                    params,
+                );
 
             expect(res.debugHeaders['service']).toBe(EXAMPLE_SCHEMA_SERVICE_NAME);
             expect(res.debugHeaders['action']).toBe(EXAMPLE_SCHEMA_ACTION_NAME);

@@ -33,8 +33,8 @@ export function getPathArgsProxy<TParams extends {}>(
             const paramPath = Array.isArray(object)
                 ? `${parentPath}[${String(key)}]`
                 : parentPath
-                ? `${parentPath}.${String(key)}`
-                : String(key);
+                  ? `${parentPath}.${String(key)}`
+                  : String(key);
 
             if (typeof value === 'object' && value !== null) {
                 return getPathArgsProxy(

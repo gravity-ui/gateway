@@ -318,19 +318,10 @@ export type ApiServiceActionConfig<
     | ApiServiceGrpcActionConfig<Context, TOutput, TParams, TTransformed>
     | ApiServiceMixedActionConfig<Context, Req, Res, TOutput, TParams, TTransformed>;
 
-export type ApiActionResponseType<T> = T extends ApiServiceActionConfig<
-    any,
-    any,
-    any,
-    any,
-    any,
-    infer R
->
-    ? R
-    : never;
-export type ApiActionParams<T> = T extends ApiServiceActionConfig<any, any, any, any, infer R, any>
-    ? R
-    : never;
+export type ApiActionResponseType<T> =
+    T extends ApiServiceActionConfig<any, any, any, any, any, infer R> ? R : never;
+export type ApiActionParams<T> =
+    T extends ApiServiceActionConfig<any, any, any, any, infer R, any> ? R : never;
 
 export interface ApiParamsConfig<Context extends GatewayContext> {
     ctx: Context;
@@ -410,36 +401,38 @@ export type GatewayActionResponseData<
     Req extends GatewayRequest<Context>,
     Res extends GatewayResponse,
     TAction extends ApiServiceActionConfig<Context, Req, Res, unknown, unknown, unknown>,
-> = TAction extends ApiServiceGrpcActionConfig<Context, unknown, unknown, unknown>
-    ? TAction['type'] extends 'clientStream'
-        ? GatewayActionClientStreamResponse<TAction>
-        : TAction['type'] extends 'serverStream'
-        ? GatewayActionServerStreamResponse<TAction>
-        : TAction['type'] extends 'bidi'
-        ? GatewayActionDuplexStreamResponse<TAction>
-        : GatewayActionUnaryResponse<TAction>
-    : GatewayActionUnaryResponse<TAction>;
+> =
+    TAction extends ApiServiceGrpcActionConfig<Context, unknown, unknown, unknown>
+        ? TAction['type'] extends 'clientStream'
+            ? GatewayActionClientStreamResponse<TAction>
+            : TAction['type'] extends 'serverStream'
+              ? GatewayActionServerStreamResponse<TAction>
+              : TAction['type'] extends 'bidi'
+                ? GatewayActionDuplexStreamResponse<TAction>
+                : GatewayActionUnaryResponse<TAction>
+        : GatewayActionUnaryResponse<TAction>;
 
 type GatewayAction<
     Context extends GatewayContext,
     Req extends GatewayRequest<Context>,
     Res extends GatewayResponse,
     TAction extends ApiServiceActionConfig<Context, Req, Res, unknown, unknown, unknown>,
-> = undefined extends ApiActionParams<TAction>
-    ? (
-          params?: ApiActionConfig<
-              Context,
-              ApiActionParams<TAction>,
-              ApiActionResponseType<TAction>
-          >,
-      ) => Promise<GatewayActionResponseData<Context, Req, Res, TAction>>
-    : (
-          params: ApiActionConfig<
-              Context,
-              ApiActionParams<TAction>,
-              ApiActionResponseType<TAction>
-          >,
-      ) => Promise<GatewayActionResponseData<Context, Req, Res, TAction>>;
+> =
+    undefined extends ApiActionParams<TAction>
+        ? (
+              params?: ApiActionConfig<
+                  Context,
+                  ApiActionParams<TAction>,
+                  ApiActionResponseType<TAction>
+              >,
+          ) => Promise<GatewayActionResponseData<Context, Req, Res, TAction>>
+        : (
+              params: ApiActionConfig<
+                  Context,
+                  ApiActionParams<TAction>,
+                  ApiActionResponseType<TAction>
+              >,
+          ) => Promise<GatewayActionResponseData<Context, Req, Res, TAction>>;
 
 export type GatewayApi<
     T extends BaseSchema,
@@ -452,9 +445,10 @@ export type GatewayApi<
     };
 };
 
-type ContextAction<TAction> = undefined extends ApiActionParams<TAction>
-    ? (params?: ApiActionParams<TAction>) => Promise<ApiActionResponseType<TAction>>
-    : (params: ApiActionParams<TAction>) => Promise<ApiActionResponseType<TAction>>;
+type ContextAction<TAction> =
+    undefined extends ApiActionParams<TAction>
+        ? (params?: ApiActionParams<TAction>) => Promise<ApiActionResponseType<TAction>>
+        : (params: ApiActionParams<TAction>) => Promise<ApiActionResponseType<TAction>>;
 
 export type ContextApi<T extends BaseSchema> = {
     [S in keyof T]: {
