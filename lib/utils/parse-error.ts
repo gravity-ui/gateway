@@ -107,11 +107,12 @@ export function parseRestError(error: any, lang?: string): GatewayError {
     let debug;
 
     if (prop('response')) {
+        status = prop('response.status') ?? prop('status') ?? 500;
         const responseData = prop('response.data');
-        const statusTitle = `${prop('response.status')} ${prop('response.statusText')}`;
+        const statusText = prop('response.statusText');
+        const statusTitle = statusText ? `${status} ${statusText}` : String(status);
         const errorTitle = getErrorTitle(responseData);
 
-        status = prop('response.status');
         code = prop('response.data.code');
         type = prop('response.data.type');
         details = prop('response.data.details');
